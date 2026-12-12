@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>
+  /* dark is the default; a stored choice is applied before the first paint */
+  (function () {
+    var t = 'dark';
+    try { var s = localStorage.getItem('epic-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', t);
+    /* ?embed=1 strips the page down to the chart, for use inside an iframe */
+    if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('is-embed');
+  })();
+</script>
+<title>Epic Cash, along the price line — 2020 to now</title>
+<meta id="metaDescription" name="description" content="Six years of Epic Cash price as a timeline. Every dot on the line is an event: a halving, a forgery, an exchange that closed, a record.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a0908">
+<link rel="canonical" href="https://gabo-tech.github.io/EPIC-price-history/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Epic Cash, along the price line">
+<meta property="og:title" content="The price of fair money, in one line.">
+<meta property="og:description" content="Six years of Epic Cash, drawn as a timeline. Every dot is a day the network changed: a halving, a forgery, an exchange that closed, a record.">
+<meta property="og:url" content="https://gabo-tech.github.io/EPIC-price-history/">
+<meta property="og:image" content="https://gabo-tech.github.io/EPIC-price-history/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The price of fair money, in one line. Six years of Epic Cash price drawn as a timeline, with an Explore the timeline button.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The price of fair money, in one line.">
+<meta name="twitter:description" content="Six years of Epic Cash, drawn as a timeline. Every dot is a day the network changed: a halving, a forgery, an exchange that closed, a record.">
+<meta name="twitter:image" content="https://gabo-tech.github.io/EPIC-price-history/og-image.png">
+<meta name="twitter:image:alt" content="The price of fair money, in one line. Six years of Epic Cash price drawn as a timeline.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css?v=2026-12-12b">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <button class="share" id="shareBtn" type="button" data-i18n-title="ui.shareTitle" title="Copy the link to this page, with its preview card">
+        <svg class="share-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 2.6H3.6a1.2 1.2 0 0 0-1.2 1.2v8.6a1.2 1.2 0 0 0 1.2 1.2h8.6a1.2 1.2 0 0 0 1.2-1.2V10M9.9 1.4h4.7v4.7M14.1 1.9 7.2 8.8"/></svg>
+        <span class="share-label" id="shareLabel" aria-live="polite" data-i18n="ui.shareLabel">Share</span>
+      </button>
+      <div class="hero-tools">
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="ico-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3.1"/><path d="M8 .9v2.1M8 13v2.1M.9 8h2.1M13 8h2.1M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13"/></svg>
+          <svg class="ico-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.4 9.9A5.7 5.7 0 0 1 6.1 2.6a5.7 5.7 0 1 0 7.3 7.3Z"/></svg>
+        </button>
+        <div class="lang">
+          <label class="lang-label" for="langSelect" data-i18n="ui.langLabel">Language</label>
+          <span class="lang-field">
+            <select id="langSelect" class="lang-select" aria-label="Language"></select>
+            <span class="lang-caret" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero-note" data-i18n="ui.heroNote">A price history of Epic Cash, from April 2020 to today</p>
+    <h1><span data-i18n="ui.heroH1a">The price of </span><em data-i18n="ui.heroH1em">fair cash</em><span data-i18n="ui.heroH1b">, in one line.</span></h1>
+    <p class="lede" data-i18n="ui.lede" data-i18n-hl>Epic Cash opened with no token sale, no premine and no company: every coin came out of a block reward. This is that decision drawn as a timeline — the line is the market, the dots are the days the network changed underneath it: a forgery that forced a rollback, four halvings in six years, an exchange seized by the police. It opens in April 2020 with a year on screen: scroll and the page holds still while the years pass sideways, then lets you go.</p>
+
+    <div class="ticker" id="ticker">
+      <span class="pulse" id="liveDot" aria-hidden="true"></span>
+      <span class="t-label">EPIC / USD</span>
+      <span class="t-price" id="livePrice">—</span>
+      <span class="t-change" id="liveChange"></span>
+      <span class="t-stamp" id="liveStamp">connecting…</span>
+    </div>
+
+    <dl class="stats">
+      <div><dt data-i18n="ui.statHigh">Highest close</dt><dd id="statAth">—</dd></div>
+      <div><dt data-i18n="ui.statLow">Lowest close</dt><dd id="statAtl">—</dd></div>
+      <div><dt data-i18n="ui.statSince">Since first print</dt><dd id="statMult">—</dd></div>
+    </dl>
+  </header>
+
+  <main class="chart-wrap" id="chartWrap">
+    <section class="pin" id="pin">
+      <div class="pin-stage" id="pinStage">
+        <div class="chart-head">
+          <div class="chart-head-text">
+            <h2 data-i18n="ui.chartTitle">Six years, a year at a time</h2>
+            <p data-i18n="ui.chartHint">Scroll to travel. The page holds here while the line runs from 2020 to today, then carries on down.</p>
+          </div>
+          <ul class="legend" aria-label="Event categories">
+            <li class="cat-protocol"><i></i><span data-i18n="ui.cat.protocol">Protocol</span></li>
+            <li class="cat-price"><i></i><span data-i18n="ui.cat.price">Price</span></li>
+            <li class="cat-exchange"><i></i><span data-i18n="ui.cat.exchange">Exchange</span></li>
+            <li class="cat-research"><i></i><span data-i18n="ui.cat.research">Research</span></li>
+            <li class="cat-community"><i></i><span data-i18n="ui.cat.community">Community</span></li>
+          </ul>
+        </div>
+
+        <div class="chart-shell" id="chartShell">
+          <div class="year-ghost" id="yearGhost" aria-hidden="true"></div>
+          <div class="yaxis" id="yaxis" aria-hidden="true"></div>
+          <div class="stage" id="stage" tabindex="0" role="group" data-i18n-aria="ui.stageAria" aria-label="Epic Cash price timeline, starting in 2020 and running to today"></div>
+          <div class="edge" id="edgeR" aria-hidden="true"></div>
+          <p class="scroll-note" id="scrollNote" aria-hidden="true"><span id="scrollText">keep scrolling</span> &#8594;</p>
+
+          <aside class="pin-card" id="pinCard" aria-live="polite">
+            <button class="pin-card-x" id="pcClose" type="button" data-i18n-aria="ui.close" aria-label="Close">&#215;</button>
+            <p class="pc-meta"><span class="chip" id="pcChip"></span><time id="pcDate"></time></p>
+            <h3 id="pcTitle"></h3>
+            <p id="pcBody"></p>
+          </aside>
+        </div>
+
+        <div class="rail-row">
+          <span class="rail-edge">2020</span>
+          <button class="rail" id="rail" type="button" data-i18n-aria="ui.railAria" aria-label="The whole six years: click to jump to a point"><span class="rail-win" id="railWin"></span></button>
+          <span class="rail-edge">2026</span>
+        </div>
+      </div>
+    </section>
+
+    <p class="embed-foot" id="embedFoot"><a id="embedFootLink" href="https://gabo-tech.github.io/EPIC-price-history/" target="_blank" rel="noopener" data-i18n="ui.embedOpenFull">Open the full timeline</a></p>
+
+    <section class="reader" id="reader" aria-live="polite">
+      <div class="reader-main">
+        <div class="reader-meta">
+          <span class="chip" id="rChip">Price</span>
+          <time id="rDate">11 Dec 2026</time>
+          <span class="r-price" id="rPrice">$0.81</span>
+        </div>
+        <h2 class="r-title" id="rTitle">Eighty-one cents, and quiet</h2>
+        <p class="r-body" id="rBody"></p>
+      </div>
+      <div class="reader-nav">
+        <button class="nav-btn" id="rPrev" type="button" data-i18n-aria="ui.prev" aria-label="Previous event">←</button>
+        <span class="r-count" id="rCount">1 / 1</span>
+        <button class="nav-btn" id="rNext" type="button" data-i18n-aria="ui.next" aria-label="Next event">→</button>
+      </div>
+    </section>
+
+    <section class="event-list" id="eventList" data-i18n-aria="ui.eventListAria" aria-label="Epic Cash timeline, all events"></section>
+  </main>
+
+  <section class="embed-box" id="embedBox">
+    <p class="embed-kicker" data-i18n="ui.embedKicker">Embed</p>
+    <h2 data-i18n="ui.embedTitle">Put this timeline on your own site</h2>
+    <p class="embed-note" data-i18n="ui.embedNote">Copy the code below and paste it into any page that accepts HTML. The frame shows the same chart and the same events, and it keeps itself current.</p>
+
+    <div class="embed-grid">
+      <div class="embed-preview">
+        <iframe id="embedPreview" title="Epic Cash price timeline" loading="lazy"></iframe>
+      </div>
+
+      <div class="embed-tools">
+        <div class="embed-block">
+          <p class="embed-label">
+            <span data-i18n="ui.embedCodeLabel">Iframe code</span>
+            <button class="share" id="embedCopyBtn" type="button" data-i18n-title="ui.embedCopy" title="Copy the iframe code">
+              <span id="embedCopyText" data-i18n="ui.embedCopy">Copy code</span>
+            </button>
+          </p>
+          <pre class="embed-pre"><code id="embedCode"></code></pre>
+        </div>
+
+        <div class="embed-block">
+          <p class="embed-label">
+            <span data-i18n="ui.embedLinkLabel">Or the plain link</span>
+            <button class="share" id="embedLinkBtn" type="button" data-i18n-title="ui.embedCopyLink" title="Copy the link">
+              <span id="embedLinkText" data-i18n="ui.embedCopyLink">Copy link</span>
+            </button>
+          </p>
+          <code class="embed-url" id="embedUrl"></code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p data-i18n="ui.foot1">Price history: daily closes in USD from CoinMarketCap, from 12 April 2020 to the last close. The first year is thin — one small exchange, few trades — so single days can jump 40% and back. Live price from the CoinGecko public API, refreshed once a minute.</p>
+    <p data-i18n="ui.foot2">Event dates: the Epic Cash whitepaper and its emission table, the epic-supply notes, the GitHub release notes for versions 2.15.0 and 3.4.0, BitMart and CoinEx listing notices, the 2025 TradeOgre seizure, and the project's 2026 whitepaper. Built as a visual timeline, not investment advice.</p>
+    <p class="foot-credit"><span data-i18n="ui.madeWith">Made with ♥ by</span> <a href="https://solutions.gabo.rocks" target="_blank" rel="noopener">GABO</a></p>
+  </footer>
+
+</div>
+<noscript><p class="noscript" data-i18n="ui.noscript">This timeline draws itself with JavaScript, so it needs it enabled.</p></noscript>
+<script src="locales/es.js?v=2026-12-12b"></script>
+<script src="locales/pt.js?v=2026-12-12b"></script>
+<script src="locales/de.js?v=2026-12-12b"></script>
+<script src="locales/nl.js?v=2026-12-12b"></script>
+<script src="locales/it.js?v=2026-12-12b"></script>
+<script src="locales/ca.js?v=2026-12-12b"></script>
+<script src="i18n.js?v=2026-12-12b"></script>
+<script src="price-data.js?v=2026-12-12b"></script>
+<script src="app.js?v=2026-12-12b"></script>
+</body>
+</html>
