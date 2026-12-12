@@ -64,5 +64,100 @@ window.EPIC_LOCALES.nl = {
       community: 'Community'
     },
     months: ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']
+  },
+
+  events: {
+    '2019-09-02': {
+      title: 'Een eerlijke start, geen premine',
+      body: 'Epic-blok #1 werd op 1 augustus 2019 gedolven en een maand later ging het netwerk open voor het publiek. Geen tokenverkoop, geen premine, geen aandeel voor een bedrijf: elke EPIC die bestond kwam uit een blokbeloning. De code is een fork van Grin, dus elke betaling verbergt afzender, ontvanger en bedrag.'
+    },
+    '2020-04-13': {
+      title: 'De bodem: één cent',
+      body: 'De laagste prijs die een tracker ooit bijhield: $0.01249. Bijna niemand handelde, en maandenlang was de volledige marktwaarde van de munt een paar honderdduizend dollar.'
+    },
+    '2020-06-29': {
+      title: 'De eerste halvering',
+      body: 'Era 2 begint bij blok 480,960 en de beloning zakt van 16 EPIC naar 8 EPIC per blok. Epic verlaagt de beloning bewust sneller dan Bitcoin: het aanbod haalt de eerste 19 jaar van Bitcoin in ongeveer negen jaar in, in plaats van twintig.'
+    },
+    '2021-03-12': {
+      title: 'Valse munten',
+      body: 'Een fout die Epic van Grin erfde, laat toe dat één geldig bewijs opnieuw wordt gebruikt voor een andere output, zodat een aanvaller EPIC uit het niets kan maken. Meldingen van vreemde saldo’s beginnen; ongeveer 2,8 miljoen vervalste munten bereiken de belangrijkste beurs, ViteX.'
+    },
+    '2021-03-20': {
+      title: 'ViteX stopt de handel',
+      body: 'De grootste handelsplaats voor EPIC legt de markt stil. Binnen ViteX waren de vervalste munten al verkocht: de eigen schatting van het project zet het verlies op ongeveer 6.6 BTC.'
+    },
+    '2021-04-05': {
+      title: 'De rollback naar blok 861,141',
+      body: 'Release 2.15.0 spoelt de keten terug naar het laatste geldige blok en elke node verwerpt de ongeldige blokken voorgoed. Het is de enige keer dat de Epic-keten stopte, en het kostte miners ongeveer 200,000 EPIC aan beloningen.'
+    },
+    '2021-10-11': {
+      title: 'De tweede halvering',
+      body: 'Era 3, bij blok 1,157,760: 8 EPIC wordt 4. Twee maanden later doet de prijs iets wat het emissieschema niet kan verklaren.'
+    },
+    '2021-12-11': {
+      title: 'Het record: $6.76',
+      body: 'EPIC piekt op $6.76 in een dunne markt die door particulieren wordt gedreven, ongeveer 540 keer de bodem van 2020. Het is de hoogste prijs die de munt ooit heeft gehaald.'
+    },
+    '2022-04-04': {
+      title: 'BitMart neemt EPIC op',
+      body: 'BitMart opent EPIC/USDT als “exclusieve primaire notering”, de eerste keer in twee jaar dat een middelgrote beurs de munt voert.'
+    },
+    '2022-07-01': {
+      title: 'BitMart laat EPIC vallen',
+      body: 'Drie maanden later haalt de beurs het paar van de lijst op eigen verzoek van het project, en houders krijgen tot september om hun munten op te nemen. Toegang, niet vraag, blijft de prijs bepalen.'
+    },
+    '2022-12-29': {
+      title: '95% eraf',
+      body: 'Na de top van 2021 verdwijnt de markt, en 2022 sluit op ongeveer $0.33: een daling van ruwweg 95% en -90% voor het jaar, met de munt alleen nog op één kleine handelsplaats.'
+    },
+    '2023-06-03': {
+      title: 'De derde halvering',
+      body: 'Era 4, bij blok 2,023,200: 4 EPIC wordt 2. De beloning is nu een achtste van de start, en meer dan 16 miljoen van de 21 miljoen munten zijn al gedolven.'
+    },
+    '2023-06-10': {
+      title: 'De mijnbouwverdeling ligt vast',
+      body: 'Versie 3.4.0 bevriest het aandeel van elk algoritme voor elke era na deze: 48% ProgPow voor grafische kaarten, 48% RandomX voor processoren, 4% Cuckatoo voor ASIC’s. Miners kunnen niet meer discussiëren over de mix.'
+    },
+    '2024-04-03': {
+      title: 'Zestien cent',
+      body: 'De bodem van 2024: $0.166. Drie jaar na het record noteert EPIC 97% daaronder, zonder notering op een beurs buiten een handvol kleine sites.'
+    },
+    '2024-11-15': {
+      title: 'TradeOgre, eindelijk',
+      body: 'Na een campagne van de community die in 2020 begon, opent TradeOgre een EPIC-markt. Binnen weken wordt het het belangrijkste orderboek voor de munt.'
+    },
+    '2025-03-15': {
+      title: 'CoinEx komt en gaat',
+      body: 'CoinEx noteerde EPIC/USDT in februari 2025 en haalde het er ongeveer een maand later weer af. Maart is de slechtste maand van het jaar, 38% eraf.'
+    },
+    '2025-08-10': {
+      title: 'De vierde halvering',
+      body: 'Era 5, bij blok 3,175,200: 2 EPIC wordt 1. Vanaf hier blijft de beloning gelijk tot 2028, dan zakt hij naar 0.15625, en daarna volgt hij het schema van Bitcoin.'
+    },
+    '2025-09-18': {
+      title: 'De politie neemt TradeOgre over',
+      body: 'De Canadese federale politie neemt TradeOgre in beslag en sluit het, de grootste handelsplaats die EPIC nog had. Zonder noemenswaardig orderboek zakt de prijs eind oktober naar dertien cent.'
+    },
+    '2025-11-23': {
+      title: 'Weer tachtig cent',
+      body: 'Een maand na de bodem stijgt EPIC ongeveer 480% naar $0.80, terwijl miners en houders naar kleine peer-to-peer-handelsplaatsen trekken. Het volume blijft klein, dus de beweging is heftig in beide richtingen.'
+    },
+    '2026-06-23': {
+      title: 'Weer zeventien cent',
+      body: 'De rally vervaagt en 2026 begint met een daling terug naar $0.168 in juni, dicht bij de bodem van 2024. Er is nog maar één liquide handelsplaats over, NonKYC, die EPIC verhandelt tegen USDT en tegen Monero.'
+    },
+    '2026-08-20': {
+      title: 'Het whitepaper van 2026',
+      body: 'Het project publiceert een nieuwe editie en legt de naam vast: Epic Private Internet Cash. Het documenteert zeven jaar mainnet, noemt de mijnbouwscheduler Feijoada, en geeft toe dat atomic swaps en multisig nog onderzoek zijn, geen uitgebrachte code.'
+    },
+    '2026-11-30': {
+      title: 'De top van 2026: $1.09',
+      body: 'Een tweede rally brengt EPIC van $0.35 in oktober naar $1.09 eind november, de beste prijs sinds 2022 en ongeveer 160 keer de bodem van 2020.'
+    },
+    '2026-12-11': {
+      title: 'Eenentachtig cent, en stil',
+      body: 'De laatste slotkoers in deze geschiedenis: $0.81, met een marktwaarde rond $16 miljoen. Zes jaar na de eerste koers wordt de munt nog steeds gedolven, is hij nog steeds privé, en handelen er nog steeds heel weinig mensen in.'
+    }
   }
 };
