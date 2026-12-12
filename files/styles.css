@@ -1,5 +1,5 @@
 :root {
-  /* dark is the house look: charcoal pages lit from above by monero orange */
+  /* dark is the house look: charcoal pages lit from above by Epic gold */
   --bg: #0a0908;
   --bg-rgb: 10 9 8;
   --panel: #100e0c;
@@ -9,10 +9,10 @@
   --mute: #9b9187;
   --faint: #6d655c;
   --strong: #ffffff;
-  --line: #ff6a1f;
-  --line-rgb: 255 106 31;
-  --line-soft: #ffab7c;
-  --accent-text: #ff8f4d;
+  --line: #f6d471;
+  --line-rgb: 246 212 113;
+  --line-soft: #fbe7ae;
+  --accent-text: #f3d489;
   --hair: rgb(var(--ink-rgb) / 0.12);
   --hair-soft: rgb(var(--ink-rgb) / 0.07);
   --border: var(--hair-soft);
@@ -20,8 +20,8 @@
   --axis: #857b70;
   --axis-dim: #7d7369;
   --axis-bright: #a89e92;
-  --scroll: #4b382c;
-  --scroll-hover: #ff6a1f;
+  --scroll: #4b3e22;
+  --scroll-hover: #f6d471;
   --up: #8fbf9a;
   --down: #d08a7c;
 
@@ -33,16 +33,16 @@
   --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* event categories, pulled back so the price orange stays the only loud colour */
-  --c-protocol: #ff6a1f;
-  --c-price: #d8a458;
+  /* event categories, pulled back so the gold line stays the only loud colour */
+  --c-protocol: #f6d471;
+  --c-price: #c98a3e;
   --c-exchange: #bf7461;
   --c-research: #8099a3;
   --c-community: #a48b9d;
 }
 
 /* ------------------------------------------------------------------ *
- *  Light mode: warm paper, same monero orange, orange lifted for contrast
+ *  Light mode: warm paper, the same Epic gold, darkened for contrast
  * ------------------------------------------------------------------ */
 
 [data-theme="light"] {
@@ -55,10 +55,10 @@
   --mute: #6a5f54;
   --faint: #8a7f73;
   --strong: #000000;
-  --line: #e2540a;
-  --line-rgb: 226 84 10;
-  --line-soft: #b8450a;
-  --accent-text: #c2460a;
+  --line: #9a6d12;
+  --line-rgb: 154 109 18;
+  --line-soft: #7a560c;
+  --accent-text: #8a6210;
   --hair: rgb(var(--ink-rgb) / 0.16);
   --hair-soft: rgb(var(--ink-rgb) / 0.1);
 
@@ -66,7 +66,7 @@
   --axis-dim: #8d8276;
   --axis-bright: #5d5348;
   --scroll: #cbb9a4;
-  --scroll-hover: #e2540a;
+  --scroll-hover: #9a6d12;
   --up: #2f7a4a;
   --down: #b3412f;
 
@@ -75,8 +75,8 @@
   --haze: 0.075;
   --glow-c: 0.04;
 
-  --c-protocol: #d1520a;
-  --c-price: #9a6c1c;
+  --c-protocol: #9a6d12;
+  --c-price: #8a6430;
   --c-exchange: #a4533d;
   --c-research: #4a6b78;
   --c-community: #7d6076;
@@ -110,7 +110,7 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* the room the page sits in: an orange lamp above, warm ink falling to black */
+/* the room the page sits in: a gold lamp above, warm ink falling to black */
 body::before {
   content: "";
   position: fixed;
@@ -123,7 +123,7 @@ body::before {
     radial-gradient(900px 720px at -6% 52%, rgb(var(--ink-rgb) / var(--glow-c)), transparent 74%);
 }
 
-/* a single orange filament across the top of the page */
+/* a single gold filament across the top of the page */
 body::after {
   content: "";
   position: fixed;
@@ -133,7 +133,7 @@ body::after {
   height: 2px;
   z-index: 50;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent 4%, var(--line) 34%, #ffb066 52%, var(--line) 70%, transparent 96%);
+  background: linear-gradient(90deg, transparent 4%, var(--line) 34%, #fbe7ae 52%, var(--line) 70%, transparent 96%);
   opacity: 0.85;
 }
 
@@ -177,7 +177,7 @@ h1 em {
 
 [data-theme="light"] h1 em { text-shadow: none; }
 
-/* words the page wants you to keep: orange, underlined like a marker pass */
+/* words the page wants you to keep: gold, underlined like a marker pass */
 .hl {
   font-style: normal;
   color: var(--accent-text);
@@ -220,7 +220,7 @@ h1 em {
   transition: background 0.3s;
 }
 
-.pulse.is-live { background: var(--line); box-shadow: 0 0 0 3px rgba(255, 106, 31, 0.16); }
+.pulse.is-live { background: var(--line); box-shadow: 0 0 0 3px rgb(var(--line-rgb) / 0.16); }
 .pulse.is-offline { background: var(--faint); }
 
 .t-label { color: var(--faint); font-size: 11.5px; letter-spacing: 0; }
@@ -336,7 +336,7 @@ h1 em {
 
 .chart-shell { position: relative; margin-top: 10px; }
 
-/* a faint orange horizon under the line, so the plot sits in light */
+/* a faint gold horizon under the line, so the plot sits in light */
 .chart-shell::before {
   content: "";
   position: absolute;
@@ -573,7 +573,7 @@ h1 em {
 }
 
 .rail-line { fill: none; stroke: rgb(var(--ink-rgb) / 0.28); stroke-width: 1; }
-.rail-area { fill: rgba(255, 106, 31, 0.09); }
+.rail-area { fill: rgb(var(--line-rgb) / 0.09); }
 .rail-year { fill: var(--faint); font-family: var(--mono); font-size: 8.5px; }
 .rail-ev { stroke: rgb(var(--ink-rgb) / 0.35); stroke-width: 1; }
 .rail-base { stroke: rgb(var(--ink-rgb) / 0.14); stroke-width: 1; }
@@ -585,11 +585,11 @@ h1 em {
   min-width: 12px;
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  background: rgba(255, 106, 31, 0.07);
+  background: rgb(var(--line-rgb) / 0.07);
   transition: background 0.2s;
 }
 
-.rail:hover .rail-win { background: rgba(255, 106, 31, 0.12); }
+.rail:hover .rail-win { background: rgb(var(--line-rgb) / 0.12); }
 
 /* ---------- chart ink ---------- */
 
@@ -634,7 +634,7 @@ h1 em {
 .dot:hover, .dot.is-hot, .dot.is-active { r: 5.6; fill: var(--bc); }
 
 .live-halo {
-  fill: rgba(255, 106, 31, 0.16);
+  fill: rgb(var(--line-rgb) / 0.16);
   animation: halo 3s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
@@ -708,7 +708,7 @@ h1 em {
 
 .bubble.is-active {
   border-left: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(255, 106, 31, 0.1), transparent 82%);
+  background: linear-gradient(90deg, rgb(var(--line-rgb) / 0.1), transparent 82%);
 }
 
 .b-meta {
@@ -828,7 +828,7 @@ h1 em {
   cursor: pointer;
   transition: border-color 0.16s, color 0.16s, background 0.16s;
 }
-.nav-btn:hover { border-color: var(--line); color: var(--line-soft); background: rgba(255, 106, 31, 0.06); }
+.nav-btn:hover { border-color: var(--line); color: var(--line-soft); background: rgb(var(--line-rgb) / 0.06); }
 .nav-btn:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
 
 .r-count { font-family: var(--mono); font-size: 10.5px; color: var(--faint); min-width: 54px; text-align: center; }
@@ -1177,7 +1177,7 @@ h1 em {
 .share.is-done {
   color: var(--line);
   border-color: var(--line);
-  background: rgba(255, 106, 31, 0.08);
+  background: rgb(var(--line-rgb) / 0.08);
 }
 
 @media (max-width: 420px) {
