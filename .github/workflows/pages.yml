@@ -64,7 +64,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p site
-          cp files/index.html files/app.js files/chart-notes.js files/i18n.js files/price-data.js files/styles.css site/
+          cp files/index.html files/app.js files/chart-notes.js files/i18n.js files/price-data.js \
+             files/styles.css files/big-screens.css site/
           cp files/favicon.svg files/favicon-32.png files/apple-touch-icon.png \
              files/icon-512.png files/og-image.png site/
           cp -r files/locales site/locales
