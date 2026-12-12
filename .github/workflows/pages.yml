@@ -1,0 +1,83 @@
+name: Pages
+
+# Publishes files/ (the site) to GitHub Pages on every push to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # the pinned copy of files/ this repository was seeded from
+  SNAPSHOT: bafybeifk7me77rzjfn5fxj5s3e4ny266svrrah32lfelypxkvo67kn2yam
+  GATEWAY: https://ipfs.filebase.io/ipfs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Runs once: the site was published to IPFS first, and this copies it into
+      # the repository so that files/ is the source from then on.
+      - name: Seed files/ from the pinned snapshot
+        if: hashFiles('files/index.html') == ''
+        run: |
+          set -euo pipefail
+          mkdir -p files/locales
+          fetch () {
+            for try in 1 2 3 4 5 6; do
+              if curl -fsSL --max-time 60 "$GATEWAY/$SNAPSHOT/$1" -o "$2"; then return 0; fi
+              sleep 4
+            done
+            return 1
+          }
+          for f in index.html app.js i18n.js price-data.js styles.css \
+                   favicon.svg favicon-32.png apple-touch-icon.png icon-512.png og-image.png; do
+            fetch "$f" "files/$f"
+          done
+          for l in es pt de nl it ca; do
+            fetch "locales/$l.js" "files/locales/$l.js"
+          done
+          printf '%s\n' "$SNAPSHOT" > files/.snapshot
+
+      - name: Commit the seeded site back
+        run: |
+          set -euo pipefail
+          if git status --porcelain -- files | grep -q .; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add files
+            git commit -m "Seed files/ from the pinned snapshot"
+            git push
+          fi
+
+      - name: Stage the site
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cp files/index.html files/app.js files/i18n.js files/price-data.js files/styles.css site/
+          cp files/favicon.svg files/favicon-32.png files/apple-touch-icon.png \
+             files/icon-512.png files/og-image.png site/
+          cp -r files/locales site/locales
+          touch site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
